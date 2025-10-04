@@ -1,0 +1,367 @@
+/* 🌌 Global Theme Variables */
+:root {
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #facc15;
+}
+
+/* Dark Theme */
+.app.dark {
+  --bg: linear-gradient(135deg, #0f172a, #1e293b, #0d9488);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+/* Light Theme */
+.app.light {
+  --bg: linear-gradient(135deg, #f8fafc, #e2e8f0, #cbd5e1);
+  --card-bg: rgba(0, 0, 0, 0.05);
+  --text: #1e293b;
+  --text-muted: #475569;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text);
+  transition: background 0.5s ease;
+}
+
+.app {
+  width: 100%;
+  max-width: 1000px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* 🌟 Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  background: -webkit-linear-gradient(#38bdf8, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header button {
+  background: var(--accent);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+header button:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* 🃏 Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ✍ Inputs (Slimmer, aligned like Google style) */
+input {
+  width: calc(100% - 20px);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 15px;
+  transition: border 0.2s ease, background 0.2s ease;
+}
+
+/* Light theme input box */
+.app.light input {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+/* Dark theme input box */
+.app.dark input {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="password"] {
+  margin-bottom: 12px;
+}
+
+/* Password strength spacing (for consistent gap with buttons) */
+.password-strength {
+  margin: 0 0 12px 4px;   /* top=0, right=0, bottom=12px, left=4px */
+  font-size: 14px;
+  color: var(--text-muted);
+  display: block;
+  line-height: 1.4;
+}
+.password-strength strong {
+  color: var(--success);
+  margin-left: 4px;
+}
+
+/* 🎛 Buttons */
+button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button {
+  background: var(--accent);
+  color: #0f172a;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+/* Button group (Save, Logout, Delete) */
+.button-group {
+  display: flex;
+  gap: 10px;               /* small space between buttons */
+  flex-wrap: wrap;         /* wrap on small screens */
+  margin-top: 12px;
+}
+
+.button-group button {
+  flex: 1;                 /* make all buttons equal width */
+  min-width: 120px;        /* don’t shrink too much */
+  padding: 8px 14px;       /* slimmer padding */
+  font-size: 14px;         /* consistent with inputs */
+  border-radius: 10px;
+}
+
+/* Password Strength inside entries */
+p strong {
+  color: var(--success);
+}
+
+/* 📜 Entry List */
+.list {
+  max-height: 520px;
+  overflow: auto;
+  padding-right: 8px;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: transparent;
+  margin-bottom: 12px;
+  min-height: 64px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.3s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entry-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.favicon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.entry-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.entry-website {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-username {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.entry-password {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  background: rgba(0,0,0,0.05);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.06);
+  transition: transform .06s ease, box-shadow .06s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(2,6,23,0.08);
+}
+
+.btn.copy { background: #06b6d4; color: #fff; }
+.btn.copy:hover { background: #0891b2; }
+
+.btn.view { background: #60a5fa; color: #fff; }
+.btn.view:hover { background: #3b82f6; }
+
+.btn.delete { background: #fb7185; color: #fff; }
+.btn.delete:hover { background: #ef4444; }
+
+@media (max-width: 680px) {
+  .entry { flex-direction: column; align-items: stretch; }
+  .entry-left { gap: 10px; }
+  .actions { justify-content: flex-start; margin-top: 10px; flex-wrap: wrap; }
+  .btn { flex: 0 0 auto; }
+}
+
+/* ✅ Messages */
+.msg {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌙 Fix readability for revealed passwords in Saved Passwords (dark mode) */
+.app.dark .entry-password {
+  color: #145722;  /* bright cyan-blue for better visibility */
+  font-weight: 600;
+}
+
+.app.dark .entry-username {
+  color: #333b44;  /* soft white-gray */
+}
+
+/* ☀️ Light mode remains normal and clean */
+.app.light .entry-password {
+  color: #111827;
+}
+
+.app.light .entry-username {
+  color: #374151;
+}
+
+
+
+
+
+ 
