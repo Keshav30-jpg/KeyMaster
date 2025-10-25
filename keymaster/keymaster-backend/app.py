@@ -65,17 +65,27 @@ def register():
 def send_otp():
     data = request.json
     email = data.get("email")
+
+    if not email:
+        return jsonify({"msg": "Email required"}), 400
+
     code = str(random.randint(100000, 999999))
-    expires = int(time.time()) + 300  # valid for 5 min
+    expires = int(time.time()) + 300  # 5 minutes validity
 
     conn = sqlite3.connect("keymaster.db")
-    conn.execute("DELETE FROM otps WHERE email=?", (email,))
-    conn.execute("INSERT INTO otps (email, code, expires) VALUES (?,?,?)", (email, code, expires))
+    c = conn.cursor()
+    c.execute("DELETE FROM otps WHERE email=?", (email,))
+    c.execute("INSERT INTO otps (email, code, expires) VALUES (?, ?, ?)", (email, code, expires))
     conn.commit()
     conn.close()
 
+    # For testing mode, show OTP directly (frontend popup)
     print("Generated OTP for", email, ":", code)
-    return jsonify({"msg": "OTP generated (check backend console)"})
+
+    return jsonify({
+        "msg": "OTP generated successfully.",
+        "otp": code  # ✅ sent to frontend popup for testing
+    })
 
 # Verify Login
 @app.route("/verify-login", methods=["POST"])
