@@ -60,17 +60,26 @@ export default function App() {
       })
       const data = await res.json()
       setMessage(data.msg)
-      setCooldown(30)
-      const interval = setInterval(() => {
-        setCooldown(prev => {
-          if (prev <= 1) { clearInterval(interval); return 0 }
-          return prev - 1
-        })
-      }, 1000)
-    } catch {
-      setMessage("Error sending OTP")
+
+      // ✅ Show OTP in popup (for testing/demo)
+    if (data.otp) {
+      alert(`Your OTP is: ${data.otp}`)
     }
+
+    // Start cooldown timer
+    setCooldown(30)
+    const interval = setInterval(() => {
+      setCooldown(prev => {
+        if (prev <= 1) { clearInterval(interval); return 0 }
+        return prev - 1
+      })
+    }, 1000)
+
+  } catch (err) {
+    console.error(err)
+    setMessage("Error sending OTP")
   }
+}
 
   // ---- Login ----
   const handleLogin = async () => {
